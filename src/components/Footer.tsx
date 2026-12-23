@@ -1,30 +1,18 @@
-import { Container } from 'react-bootstrap';
-import { FaLinkedin, FaGithub, FaArrowUp } from 'react-icons/fa';
+import Icon from './Icon';
+import { SOCIALS, wrap } from './ui';
 
-const Footer = () => {
-    const currentYear = new Date().getFullYear();
+const link = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold hover:text-accent';
 
-    return (
-        <footer className='py-4 bg-dark text-white mt-auto'>
-            <Container className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
-                <p className='mb-0 text-secondary'>
-                    &copy; {currentYear} Raphael Kamau Kamunyu — Built with React &amp; TypeScript.
-                </p>
-
-                <div className="d-flex align-items-center gap-3 footer-links">
-                    <a href="https://linkedin.com/in/raphael-kamau-kamunyu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <FaLinkedin size={18} />
-                    </a>
-                    <a href="https://github.com/kamunyuraphael" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <FaGithub size={18} />
-                    </a>
-                    <a href="#home" aria-label="Back to top" className="footer-to-top">
-                        <FaArrowUp size={14} />
-                    </a>
-                </div>
-            </Container>
-        </footer>
-    );
-};
+const Footer = () => (
+    <footer className={`${wrap} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4`}>
+        <p className="text-sm font-semibold">© {new Date().getFullYear()} Raphael Kamau Kamunyu</p>
+        <div className="flex flex-wrap gap-x-5">
+            {([['GitHub', SOCIALS.github], ['LinkedIn', SOCIALS.linkedin], ['Credly', SOCIALS.credly]] as const).map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" className={link}>{label} <Icon size={13} /></a>
+            ))}
+            <a href="#top" className={link}>Back to top ↑</a>
+        </div>
+    </footer>
+);
 
 export default Footer;

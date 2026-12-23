@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Container, Row, Col, Form, Button, Card, Alert } from 'react-bootstrap';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FaLinkedin, FaGithub, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import Icon from '../components/Icon';
+import { EMAIL, SOCIALS, WHATSAPP, button, mono, primary, secondary, wrap } from '../components/ui';
 import { contactSchema } from '../types/form';
 import type { ContactFormData } from '../types/form';
 
-// Real contact details
-const CONTACT_EMAIL = 'kamunyuraphael@yahoo.com';
-const WHATSAPP_NUMBER = '254742250184'; // international format, no + or spaces
+const field = 'mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-3 font-normal text-ink placeholder:text-muted/60 focus:border-accent aria-invalid:border-[#ffb4c4]';
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
 
@@ -66,38 +64,36 @@ const Contact = () => {
         }
     };
 
+    const [copyState, setCopyState] = useState('');
+
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText(EMAIL);
+            setCopyState('Email copied.');
+        } catch {
+            setCopyState(EMAIL);
+        }
+    }
+
     return (
-        <section id="contact" className='py-5 bg-white'>
-            <Container>
-                <div className="text-center mb-5">
-                    <span className="section-eyebrow">Contact</span>
-                    <h2 className="fw-bold">Get In Touch</h2>
-                    <div className="section-rule mx-auto" />
+        <section id="contact" aria-labelledby="contact-heading" className={`${wrap} scroll-mt-28 pb-8 sm:scroll-mt-20`}>
+            <div className="reveal grid gap-10 rounded-2xl border border-[#43355d] bg-[radial-gradient(ellipse_at_88%_0%,#352451,#171325_65%)] px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-2">
+                <div>
+                    <div className={`${mono} mb-3 text-accent`}>05 / Get in touch</div>
+                    <h2 id="contact-heading" className="text-4xl leading-none font-bold tracking-[-.07em] sm:text-6xl">Let’s work together<span className="text-accent">.</span></h2>
+                    <p className="mt-4 text-base text-muted">Hiring for a junior role or have a freelance project in mind? I’d like to hear from you.</p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                        <a href={`mailto:${EMAIL}`} className={`${button} ${primary}`}>Email me <Icon size={16} /></a>
+                        <button type="button" onClick={copyEmail} className={`${button} ${secondary}`}>Copy email <Icon name="copy" size={16} /></button>
+                        <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className={`${button} ${secondary}`}>WhatsApp <Icon size={15} /></a>
+                        <a href={SOCIALS.linkedin} target="_blank" rel="noreferrer" className={`${button} ${secondary}`}>LinkedIn <Icon size={15} /></a>
+                    </div>
+                    {copyState && <p role="status" className="mt-3 text-sm break-all">{copyState}</p>}
                 </div>
-                <Row className="g-4">
-                    <Col lg={7}>
-                        <Card className="p-4 shadow-sm border-0">
-                            <h3>Send Me a Message</h3>
 
-                            {status === 'success' && (
-                                <Alert variant="success" onClose={() => setStatus('idle')} dismissible className="mt-3">
-                                    Thanks for reaching out! Your message has been sent. I'll get back to you soon.
-                                </Alert>
-                            )}
-                            {status === 'error' && (
-                                <Alert variant="danger" onClose={() => setStatus('idle')} dismissible className="mt-3">
-                                    Something went wrong sending your message. Please try again, or email me directly.
-                                </Alert>
-                            )}
-                            {status === 'not-configured' && (
-                                <Alert variant="warning" className="mt-3">
-                                    Something went wrong.
-                                </Alert>
-                            )}
-
-                            <Form onSubmit={handleSubmit(onSubmit)} className='mt-3'>
-                                {/* Honeypot: hidden from real visitors via CSS, but bots will fill it in. */}
-                                <Form.Control
+                <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+                    {/* Honeypot: hidden from real visitors via CSS, but bots will fill it in. */}
+                                <input
                                     type="text"
                                     {...register('honeypot')}
                                     tabIndex={-1}
@@ -105,82 +101,36 @@ const Contact = () => {
                                     style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
                                     aria-hidden="true"
                                 />
-
-                                <Form.Group className='mb-3'>
-                                    <Form.Label>Your Name</Form.Label>
-                                    <Form.Control {...register('name')} isInvalid={!!errors.name} placeholder="Enter your name" />
-                                    <Form.Control.Feedback type="invalid">{errors.name?.message}</Form.Control.Feedback> 
-                                </Form.Group>
-
-                                <Form.Group className="mb-3">
-                                    <Form.Label>Your Email</Form.Label>
-                                    <Form.Control {...register('email')} isInvalid={!!errors.email} placeholder='Enter your email' />
-                                    <Form.Control.Feedback type="invalid">{errors.email?.message}</Form.Control.Feedback>
-                                </Form.Group>
-
-                                <Form.Group className='mb-3'>
-                                    <Form.Label>Subject</Form.Label>
-                                    <Form.Control {...register('subject')} isInvalid={!!errors.subject} placeholder="Message subject" />
-                                    <Form.Control.Feedback type="invalid">{errors.subject?.message}</Form.Control.Feedback>
-                                </Form.Group>
-
-                                <Form.Group className='mb-3'>
-                                    <Form.Label>Message</Form.Label>
-                                    <Form.Control as="textarea" rows={5} {...register('message')} isInvalid={!!errors.message} placeholder="Write your message here" />
-                                    <Form.Control.Feedback type="invalid">{errors.message?.message}</Form.Control.Feedback>
-                                </Form.Group>
-
-                                <Button variant="primary" type="submit" disabled={isSubmitting}>
-                                    {isSubmitting ? 'Sending...' : '📨 Send Message'}
-                                </Button>
-                            </Form>
-                        </Card>
-                    </Col>
-
-                    <Col lg={5}>
-                        <Card className='p-4 shadow-sm border-0 h-100 bg-light text-center contact-links-card'>
-                            <h3>Let's Connect</h3>
-                            <p className="mt-3 mb-4">I'm open to collaborations and freelance work, reach out however's easiest for you.</p>
-                            <div className='d-grid gap-3'>
-                                <Button
-                                    variant='primary'
-                                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="d-flex align-items-center justify-content-center gap-2"
-                                >
-                                    <FaWhatsapp size={18} /> WhatsApp
-                                </Button>
-                                <Button
-                                    variant='outline-dark'
-                                    href={`mailto:${CONTACT_EMAIL}`}
-                                    className="d-flex align-items-center justify-content-center gap-2"
-                                >
-                                    <FaEnvelope size={16} /> Email
-                                </Button>
-                                <Button
-                                    variant='outline-dark'
-                                    href='https://linkedin.com/in/raphael-kamau-kamunyu'
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="d-flex align-items-center justify-content-center gap-2"
-                                >
-                                    <FaLinkedin size={16} /> LinkedIn
-                                </Button>
-                                <Button
-                                    variant='outline-dark'
-                                    href='https://github.com/kamunyuraphael'
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="d-flex align-items-center justify-content-center gap-2"
-                                >
-                                    <FaGithub size={16} /> GitHub
-                                </Button>
-                            </div>
-                        </Card>
-                    </Col>
-                </Row>
-            </Container>
+                    <label className="block text-sm font-semibold">
+                        Your name
+                        <input {...register('name')} aria-invalid={!!errors.name} placeholder="Enter your name" className={field} />
+                        {errors.name && <span role="alert" className="mt-1 block font-normal text-[#ffb4c4]">{errors.name.message}</span>}
+                    </label>
+                    <label className="block text-sm font-semibold">
+                        Your email
+                        <input {...register('email')} aria-invalid={!!errors.email} placeholder="Enter your email" type="email" className={field} />
+                        {errors.email && <span role="alert" className="mt-1 block font-normal text-[#ffb4c4]">{errors.email.message}</span>}
+                    </label>
+                    <label className="block text-sm font-semibold">
+                        Subject
+                        <input {...register('subject')} aria-invalid={!!errors.subject} placeholder="Message subject" className={field} />
+                        {errors.subject && <span role="alert" className="mt-1 block font-normal text-[#ffb4c4]">{errors.subject.message}</span>}
+                    </label>
+                    <label className="block text-sm font-semibold">
+                        Message
+                        <textarea {...register('message')} aria-invalid={!!errors.message} placeholder="Write your message here" rows={5} className={field} />
+                        {errors.message && <span role="alert" className="mt-1 block font-normal text-[#ffb4c4]">{errors.message.message}</span>}
+                    </label>
+                    <button type="submit" disabled={isSubmitting} className={`${button} ${primary} w-full disabled:opacity-60`}>
+                        {isSubmitting ? 'Sending…' : 'Send message'}
+                    </button>
+                    <p role="status" className="text-sm">
+                        {status === 'success' && 'Thanks for reaching out. Your message has been sent.'}
+                        {status === 'error' && 'Something went wrong. Please try again, or email me directly.'}
+                        {status === 'not-configured' && 'The form is unavailable right now. Please email me directly.'}
+                    </p>
+                </form>
+            </div>
         </section>
     );
 };

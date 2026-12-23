@@ -1,191 +1,103 @@
-import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
-import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import Icon from '../components/Icon';
+import ProjectArt from '../components/ProjectArt';
+import { button, mono, primary, secondary, segment, segmented, wrap } from '../components/ui';
+import { projects } from '../data/projects';
 import type { Project } from '../types/project';
 
-const projects: Project[] = [
-    {
-        id: 1,
-        title: "Smart Energy Monitoring and Prediction System (SEMP)",
-        description: "SEMP is a home energy monitoring platform: forecast energy demand, track usage, and visualize consumption patterns to reduce waste. If interested, contact for login details.",
-        impact: "Forecasts household energy demand to help cut waste before it happens.",
-        tags: ["React", "TypeScript", "Node.js", "Python", "MongoDB"],
-        link: "https://semp-nu.vercel.app/login",
-        live: true,
-        github: "https://github.com/kamunyuraphael/SEMP",
-        image: "https://res.cloudinary.com/iprdnhzp/image/upload/dashboard_tmvsw1.png"
-    },
-    {
-        id: 2,
-        title: "RegenMapper",
-        description: "An interactive geospatial tool for tracking reforestation efforts, built with mapping libraries to visualize planting progress and environmental impact.",
-        impact: "Turns scattered planting logs into a live map of land under active regeneration.",
-        tags: ["React", "Type Script", "Tailwind CSS", "Render", "Leaflet.JS"],
-        link: "https://regen-mapper.vercel.app/",
-        live: true,
-        github: "https://github.com/kamunyuraphael/RegenMapper",
-        image: "https://res.cloudinary.com/iprdnhzp/image/upload/v1789300979/RegenMapper_vo3wkd.png"
-    },
-    {
-        id: 3,
-        title: "UIForge",
-        description: "A developer-focused component library platform built with TypeScript to ensure strict type safety. Includes RESTful APIs and secure JWT authentication for user-contributed UI elements.",
-        impact: "Gives dev teams a shared, type-safe component library instead of copy-pasted UI code.",
-        tags: ["Node.js", "React", "TypeScript", "Express"],
-        link: "https://ui-forge-pihg.vercel.app/",
-        live: true,
-        github: "https://github.com/kamunyuraphael/ui-forge",
-        image: "https://res.cloudinary.com/duuwn3dzm/image/upload/ui-forge_qyvemj.png"
-    },
-    {
-        id: 4,
-        title: "WildSphere",
-        description: 'A platform focused on wildlife research, education, and conservation campaigns.',
-        impact: "Connects researchers and the public around active wildlife conservation campaigns.",
-        tags: ["React", "TypeScript", "Bootstrap"],
-        link: "https://wild-sphere.vercel.app/",
-        live: true,
-        github: "https://github.com/kamunyuraphael/WildSphere",
-        image: "https://res.cloudinary.com/duuwn3dzm/image/upload/7adb3bbb-01bc-4bd8-9368-1c7172a97436.png"
-    },
-    {
-        id: 5, 
-        title: "CarShowroom",
-        description: "A web app that pairs an interactive virtual vehicle showroom with automotive heritage timelines, a head-to-head spec comparison engine.",
-        impact: "Lets car enthusiasts explore vehicles, compare specs, and learn about automotive history in one place.",
-        tags: ["React", "TypeScript", "Bootstrap","Express", "Node.js", "MongoDB"],
-        link: "https://carshowroom-ochre.vercel.app/",
-        live: true,
-        github: "https://github.com/kamunyuraphael/carshowroom",
-        image: "https://res.cloudinary.com/iprdnhzp/image/upload/carshowroom_vj9lov.png"
-    },
-    {
-        id: 6,
-        title: "CultureQuest",
-        description: "A platform for exploring and sharing cultural experiences and stories.",
-        impact: "Connects people with diverse cultural backgrounds through immersive storytelling.",
-        tags: ["React", "TypeScript", "Tailwind CSS", "Express", "Node.js", "MongoDB"],
-        link: "",
-        live: false,
-        github: "https://github.com/kamunyuraphael/CultureQuest",
-        image: "https://res.cloudinary.com/iprdnhzp/image/upload/culture-quest_xrc1l4.jpg"
-    },
-    {
-        id: 7,
-        title: 'Safiri',
-        description: "A travelling assistant website that helps users discover new destinations, plan trips, and find attractions.",
-        impact: "Simplifies the travel planning process by providing a centralized platform for destination discovery and trip organization.",
-        tags: ["React", "TypeScript", "Tailwind CSS", "Express", "Node.js", "MongoDB"],
-        link: "https://app-puce-pi-90.vercel.app/",
-        live: true,
-        github: "https://github.com/kamunyuraphael/Safiri",
-        image: "https://res.cloudinary.com/iprdnhzp/image/upload/safiri_t3nlgh.png"
-    },
-    {
-        id: 8,
-        title: 'VistaRent',
-        description: "A car rental marketing web application that allows users to browse available vehicles, make reservations, and manage their bookings.",
-        impact: "Streamlines the car rental process by providing a user-friendly platform for vehicle selection and booking management.",
-        tags: ["React", "TypeScript", "Tailwind CSS", "Express", "Node.js", "MongoDB"],
-        link: "https://vista-rent.vercel.app/",
-        live: true,
-        github: "https://github.com/kamunyuraphael/vista_rent",
-        image: "https://res.cloudinary.com/iprdnhzp/image/upload/v1789735676/vistarent_itb5jb.png"
-    }
-];
+const filters = ['All work', 'Full stack', 'Data & ML'] as const;
+
+const meta = (p: Project) => [p.label, p.date].filter(Boolean).join(' / ');
 
 const Projects = () => {
+    const [filter, setFilter] = useState<(typeof filters)[number]>('All work');
+    const [showAll, setShowAll] = useState(false);
+    const [active, setActive] = useState<Project | null>(null);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const trigger = useRef<HTMLButtonElement | null>(null);
+
+    const matching = projects.filter((p) => filter === 'All work' || p.category === filter);
+    const shown = showAll ? matching : matching.filter((p) => p.featured);
+    const hidden = matching.length - matching.filter((p) => p.featured).length;
+
+    function open(project: Project, el: HTMLButtonElement) {
+        trigger.current = el;
+        flushSync(() => setActive(project));
+        dialog.current?.showModal();
+    }
+
     return (
-        <section id='projects' className='py-5 bg-light'>
-            <Container>
-                <div className="text-center mb-5">
-                    <span className="section-eyebrow">Selected Work</span>
-                    <h2 className='fw-bold'>Featured Projects</h2>
-                    <div className="section-rule mx-auto" />
+        <section id="work" aria-labelledby="work-heading" className={`${wrap} scroll-mt-28 pt-9 pb-16 sm:scroll-mt-20 sm:pt-11 sm:pb-22`}>
+            <div className={`${mono} mb-3 text-accent`}>01 / Projects</div>
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+                <div>
+                    <h2 id="work-heading" className="text-5xl leading-none font-bold tracking-[-.075em] sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
+                    <p className="mt-3 text-base text-muted">Dashboards, web applications, and experiments with data.</p>
                 </div>
-                <Row className='g-4'>
-                    {projects.map((project, index) => (
-                        <Col key={project.id} md={6} lg={4}>
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                viewport={{ once: true }}
-                                className='h-100'
-                            >
-                                <Card className='h-100 border-0 shadow-sm overflow-hidden project-card'>
-                                    {/* Project Image Wrapper with hover reveal */}
-                                    <div className="position-relative overflow-hidden project-card-media">
-                                        <Card.Img
-                                            variant='top'
-                                            src={project.image}
-                                            alt={project.title}
-                                            className='w-100 h-100 project-card-img'
-                                        />
-                                        <div className="project-card-overlay">
-                                            <p className="mb-0">{project.impact}</p>
-                                        </div>
-                                        {!project.live && (
-                                            <span className="project-status-badge">In Progress</span>
-                                        )}
-                                    </div>
-
-                                    <Card.Body className='d-flex flex-column'>
-                                        <Card.Title className='fw-bold h5 mb-2'>{project.title}</Card.Title>
-                                        <p className='fw-semibold small mb-2'>{project.impact}</p>
-                                        <Card.Text className='text-secondary flex-grow-1 small'>
-                                            {project.description}
-                                        </Card.Text>
-
-                                        <div className='mb-3 flex-wrap d-flex gap-1'>
-                                            {project.tags.map(tag => (
-                                                <Badge key={tag} bg="secondary" className='fw-normal text-dark bg-opacity-10 bg-secondary px-2 py-1'>
-                                                    {tag}
-                                                </Badge>
-                                            ))}
-                                        </div>
-
-                                        {/* Dynamic Action Buttons */}
-                                        <div className='d-flex gap-2 mt-auto'>
-                                            <Button
-                                                variant='outline-dark'
-                                                size='sm'
-                                                href={project.github}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="d-flex align-items-center gap-1"
-                                            >
-                                                <FaGithub /> Code
-                                            </Button>
-                                            {project.live && project.link ? (
-                                                <Button
-                                                    variant='primary'
-                                                    size='sm'
-                                                    href={project.link}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="d-flex align-items-center gap-1"
-                                                >
-                                                    <FaExternalLinkAlt size={12} /> Live Demo
-                                                </Button>
-                                            ) : (
-                                                <Button
-                                                    variant='outline-secondary'
-                                                    size='sm'
-                                                    disabled
-                                                    className="d-flex align-items-center gap-1"
-                                                >
-                                                    Demo coming soon
-                                                </Button>
-                                            )}
-                                        </div>
-                                    </Card.Body>
-                                </Card>
-                            </motion.div>
-                        </Col>
+                <div role="group" aria-label="Filter projects" className={segmented}>
+                    {filters.map((item) => (
+                        <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={segment(filter === item)}>{item}</button>
                     ))}
-                </Row>
-            </Container>
+                </div>
+            </div>
+            <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
+
+            <div className="grid gap-5 md:grid-cols-2">
+                {shown.map((p) => (
+                    <article key={p.title} className="reveal rounded-xl border border-line bg-panel transition-colors hover:border-[#66558d]">
+                        <button type="button" onClick={(e) => open(p, e.currentTarget)} aria-haspopup="dialog" aria-label={`Read case study: ${p.title}`} className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl text-left">
+                            <div className="w-full"><ProjectArt art={p.art} image={p.image} title={p.title} /></div>
+                            <div className="flex w-full items-center justify-between gap-3 p-4 sm:p-5">
+                                <div>
+                                    <p className={`${mono} text-accent`}>{meta(p)}{!p.live && ' · In progress'}</p>
+                                    <h3 className="mt-2 text-xl leading-tight font-bold tracking-[-.045em] sm:text-[1.65rem]">{p.title}</h3>
+                                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.impact}</p>
+                                </div>
+                                <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-line text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper"><Icon /></span>
+                            </div>
+                        </button>
+                    </article>
+                ))}
+            </div>
+
+            {hidden > 0 && (
+                <div className="mt-8 text-center">
+                    <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} className={`${button} ${secondary}`}>
+                        {showAll ? 'Show fewer' : `Show ${hidden} more projects`}
+                    </button>
+                </div>
+            )}
+
+            <dialog
+                ref={dialog}
+                aria-labelledby="case-title"
+                onClose={() => { setActive(null); trigger.current?.focus(); }}
+                onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+                className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-[650px] overflow-y-auto rounded-xl border border-line bg-panel text-ink backdrop:bg-black/75"
+            >
+                {active && (
+                    <div>
+                        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-2 sm:px-7">
+                            <p className={`${mono} text-accent`}>{meta(active)}</p>
+                            <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className="grid size-11 cursor-pointer place-items-center rounded-lg hover:bg-[#31274e]"><Icon name="close" /></button>
+                        </div>
+                        <ProjectArt key={active.title} art={active.art} image={active.image} title={active.title} />
+                        <div className="space-y-5 p-5 sm:p-7">
+                            <h2 id="case-title" className="text-3xl font-bold tracking-[-.06em] sm:text-4xl">{active.title}</h2>
+                            <p className="text-base font-semibold">{active.impact}</p>
+                            <p className="text-base leading-relaxed text-muted">{active.description}</p>
+                            <ul aria-label="Technologies used" className="flex flex-wrap gap-2">
+                                {active.tags.map((tag) => <li key={tag} className="rounded border border-line px-2.5 py-1 text-sm">{tag}</li>)}
+                            </ul>
+                            <div className="flex flex-wrap gap-3">
+                                {active.live && active.link && <a href={active.link} target="_blank" rel="noreferrer" className={`${button} ${primary}`}>Live demo <Icon size={15} /></a>}
+                                {active.github && <a href={active.github} target="_blank" rel="noreferrer" className={`${button} ${secondary}`}>Code <Icon size={15} /></a>}
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </dialog>
         </section>
     );
 };

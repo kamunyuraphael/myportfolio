@@ -1,46 +1,40 @@
-import { Container, Button } from 'react-bootstrap';
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
-import { motion } from 'framer-motion';
-import '../index.css';
+import { useState } from 'react';
+import HeroArt from '../components/HeroArt';
+import Icon from '../components/Icon';
+import { SOCIALS, button, mono, primary, secondary, wrap } from '../components/ui';
 
 const Hero = () => {
+    const [paused, setPaused] = useState(false);
     return (
-        <section id="home" className='hero vh-100 d-flex align-items-center'>
-            <Container className='text-center'>
-                <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                >
-                    <span className="section-eyebrow">Full-Stack Developer · Kenya</span>
-                    <h1 className="hero-text display-4 fw-bold mb-4">
-                        Full-stack systems for predictive, environmental & AIoT applications
+        <section aria-labelledby="intro" className="relative isolate">
+            <HeroArt paused={paused} />
+            <div className={`${wrap} pt-12 sm:pt-14`}>
+                <div className="flex flex-col items-center text-center">
+                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#494064] bg-[#181427] px-3 py-1.5 font-mono text-sm text-[#ddd1ff]">
+                        <span aria-hidden="true" className="size-2 rounded-full bg-mint shadow-[0_0_11px_#aaf1d4a0]" /> Open to opportunities
+                    </div>
+                    <p className="mb-3 font-mono text-sm font-medium tracking-[.06em] text-accent"><span aria-hidden="true">&gt; </span>Hello, I’m Raphael Kamau</p>
+                    <h1 id="intro" className="text-[clamp(2.7rem,8vw,5.9rem)] leading-[.97] font-bold tracking-[-.078em]">
+                        Software for<br />
+                        <span className="bg-linear-to-r from-[#a69bff] via-[#c8a5ff] to-[#f4b7e9] bg-clip-text text-transparent">the real world.</span>
                     </h1>
-
-                    <p className='hero-text lead mb-4 mx-auto' style={{ maxWidth: '700px' }}>
-                        <strong>Raphael Kamau Kamunyu</strong> — I build MERN &amp; TypeScript applications that turn sensor, geospatial, and predictive data into tools people can actually act on.
+                    <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-[#dfd8f0] sm:text-lg">
+                        Full-stack developer in Kenya. I turn complex data and everyday workflows into useful web applications.
                     </p>
-
-                    {/* Social Icons */}
-                    <div className="fs-2 mb-5 d-flex justify-content-center gap-4">
-                        <a href="https://linkedin.com/in/raphael-kamau-kamunyu" target='_blank' rel='noreferrer' className='text-light'>
-                            <FaLinkedin />
-                        </a>
-                        <a href="https://github.com/Raphael-Kamau" target='_blank' rel='noreferrer' className='text-light'>
-                            <FaGithub />
-                        </a>
+                    <div className="mt-7 flex flex-wrap justify-center gap-3">
+                        <a href="#work" className={`${button} ${primary}`}>Explore my work <Icon name="down" size={16} /></a>
+                        <a href="/my_resume.pdf" download="Raphael_Kamau_CV.pdf" className={`${button} ${secondary}`}>Download CV <Icon name="down" size={16} /></a>
+                        <a href={SOCIALS.github} target="_blank" rel="noreferrer" className={`${button} ${secondary}`}>GitHub <Icon size={15} /></a>
                     </div>
-
-                    <div className="d-flex justify-content-center gap-3 flex-wrap">
-                        <Button variant="primary" size='lg' href="#projects" className='px-5 shadow'>
-                            See My Work
-                        </Button>
-                        <Button variant="outline-light" size='lg' href="#contact" className='px-5'>
-                            Get In Touch
-                        </Button>
-                    </div>
-                </motion.div>
-            </Container>
+                </div>
+                <div className={`${mono} mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line pb-4 text-muted sm:mt-10`}>
+                    <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} /> Based in Kenya</span>
+                    <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} className="min-h-11 cursor-pointer uppercase tracking-[0.12em] text-accent hover:text-ink motion-reduce:hidden">
+                        [ {paused ? 'Play' : 'Pause'} motion ]
+                    </button>
+                    <span>React / TypeScript / Python</span>
+                </div>
+            </div>
         </section>
     );
 };

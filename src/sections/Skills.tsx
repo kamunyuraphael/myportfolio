@@ -1,36 +1,27 @@
-import { Container, Row, Col, Badge } from 'react-bootstrap';
-import { motion } from 'framer-motion';
-import { skills } from '../data/skillsData';
+import { useState } from 'react';
+import { mono, segment, segmented, wrap } from '../components/ui';
+import { toolkit } from '../data/skillsData';
+
+type Group = keyof typeof toolkit;
 
 const Skills = () => {
+    const [group, setGroup] = useState<Group>('Frontend');
     return (
-        <section id='skills' className='py-5 bg-light'>
-            <Container>
-                <div className="text-center mb-5">
-                    <span className="section-eyebrow">Stack</span>
-                    <h2 className="fw-bold">Technical Skills</h2>
-                    <div className="section-rule mx-auto" />
-                </div>
-                <Row className="g-4 justify-content-center">
-                    {skills.map((skill, index) => (
-                        <Col key={skill.name} xs={6} md={4} lg={2} className="text-center">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.4, delay: index * 0.06 }}
-                                viewport={{ once: true }}
-                                className="p-4 bg-white rounded shadow-sm hover-shadow transition h-100"
-                            >
-                                <skill.icon size={40} className='mb-3 text-primary' />
-                                <h5 className='mb-2'>{skill.name}</h5>
-                                <Badge bg={skill.category === 'Frontend' ? 'info' : 'dark'}>
-                                    {skill.category}
-                                </Badge>
-                            </motion.div>
-                        </Col>
-                    ))}
-                </Row>
-            </Container>
+        <section id="stack" aria-labelledby="stack-heading" className={`reveal ${wrap} scroll-mt-28 py-14 sm:scroll-mt-16 sm:py-20`}>
+            <div className={`${mono} mb-3 text-accent`}>03 / Toolkit</div>
+            <h2 id="stack-heading" className="text-4xl font-bold tracking-[-.07em] sm:text-6xl">What I build with<span className="text-accent">.</span></h2>
+            <div role="group" aria-label="Filter technologies" className={`mt-7 w-fit ${segmented}`}>
+                {(Object.keys(toolkit) as Group[]).map((g) => (
+                    <button key={g} type="button" aria-pressed={g === group} onClick={() => setGroup(g)} className={segment(g === group)}>{g}</button>
+                ))}
+            </div>
+            <ul aria-label={`${group} technologies`} className="mt-4 grid gap-3 min-[450px]:grid-cols-2 md:grid-cols-3">
+                {toolkit[group].map((tool, i) => (
+                    <li key={tool} className="flex items-center gap-3 rounded-lg border border-line bg-panel p-4 text-base font-semibold">
+                        <span aria-hidden="true" className="font-mono text-sm text-accent">0{i + 1}</span>{tool}
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 };

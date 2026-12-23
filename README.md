@@ -23,7 +23,6 @@ A modern, responsive personal portfolio website built with React, TypeScript and
   - [Available scripts](#available-scripts)
 - [Project Structure](#project-structure)
 - [Form Validation (example)](#form-validation-example)
-- [Animations & UX](#animations--ux)
 - [Deployment](#deployment)
 - [Contributing](#contributing)
 - [License](#license)
@@ -34,7 +33,7 @@ A modern, responsive personal portfolio website built with React, TypeScript and
 ## Features
 
 - Responsive, mobile-first layout with a clear visual hierarchy
-- Smooth UI transitions (Framer Motion) and accessible motion preferences
+- Dark theme with hover transitions that respect reduced-motion preferences
 - Contact form with client-side validation (React Hook Form + Zod)
 - Semantic HTML and accessibility best practices (ARIA labels, focus-visible)
 - Performance-oriented build using Vite
@@ -56,10 +55,9 @@ Add screenshots to `public/` and reference them here for the repo README:
 ## Tech Stack
 
 - Runtime & build: React, TypeScript, Vite
-- Styling & components: Bootstrap 5 / React-Bootstrap, CSS custom properties
-- Animation: Framer Motion
+- Styling & components: Tailwind CSS v4
 - Forms & validation: React Hook Form + Zod
-- Icons: React Icons
+- Icons: inline SVG
 - DX: ESLint, TypeScript ESLint
 
 ---
@@ -68,8 +66,8 @@ Add screenshots to `public/` and reference them here for the repo README:
 
 Color tokens and typography are used consistently across the site:
 
-- Tokens: `--ink`, `--canopy`, `--stone`, `--signal`, `--moss`
-- Typography: Space Grotesk (display), Inter (body), JetBrains Mono (mono)
+- Tokens (in `src/index.css`): `paper`, `ink`, `muted`, `line`, `accent`, `panel`, `mint`
+- Typography: Space Grotesk and DM Mono
 - Accessibility:
   - Focus-visible outlines for keyboard users
   - Semantic landmarks (nav, main, section, footer)
@@ -159,24 +157,6 @@ export type ContactFormData = z.infer<typeof contactSchema>;
 ```
 
 This schema is used with React Hook Form via @hookform/resolvers for typed, ergonomic form validation.
-
----
-
-## Animations & UX
-
-Framer Motion is used for declarative animations and entrance transitions. Respecting `prefers-reduced-motion` is implemented to reduce motion for users who opt out.
-
-Example:
-
-```tsx
-<motion.div
-  initial={{ opacity: 0, y: 24 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
->
-  {/* content */}
-</motion.div>
-```
 
 ---
 

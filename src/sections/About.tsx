@@ -1,55 +1,33 @@
-import { Container, Row, Col, Button } from 'react-bootstrap';
-import { motion } from 'framer-motion';
+import Icon from '../components/Icon';
+import { SOCIALS, mono, wrap } from '../components/ui';
 
-const About = () => {
-    return (
-        <section id="about" className="py-5 bg-white">
-            <Container>
-                <Row className="justify-content-center">
-                    <Col lg={10} xl={8} className="about-text">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                            viewport={{ once: true }}
-                        >
-                            <span className="section-eyebrow">About</span>
-                            <h2 className="display-5 fw-bold mb-3">Who I Am</h2>
-                            <div className="section-rule" />
+const facts = [
+    ['Education', 'B.Sc. Computer Science · Mount Kenya University'],
+    ['Attachment', '11 January – 5 April 2027'],
+    ['Graduation', 'Expected July 2027'],
+] as const;
 
-                            <p className="lead mb-4">
-                                Hello and welcome to my portfolio. I'm <strong>Raphael Kamau Kamunyu</strong>,
-                                a Computer Science Student at Mount Kenya University and a Full Stack Developer 
-                                focused on building predictive, reliable, and user-centered web applications.
-                            </p>
-
-                            <p className='mb-4 text-secondary'>
-                                I have specialized in TypeScript-driven full-stack architectures (MERN), integrating 
-                                Python-based predictive logic and geospatial tools to deliver actionable insights. 
-                                My work spans predictive energy monitoring, interactive mapping for environmental 
-                                impact, and component-driven developer tooling.
-                            </p>
-
-                            <p className='mb-5 text-secondary'>
-                                I enjoy turning data into clear actionable insights and building robust systems that 
-                                scale. Explore my projects below or download my CV for a detailed overview.
-                            </p>
-
-                            <Button as="a" // This tells Bootstrap to render an <a> tag instead of a <button>
-                                href='/my_resume.pdf' 
-                                download="raphael_cv.pdf" 
-                                variant="outline-dark" 
-                                size='lg' 
-                                className='px-4 py-2'
-                            >
-                                Download CV
-                            </Button>
-                        </motion.div>
-                    </Col>
-                </Row>
-            </Container>
-        </section>
-    );
-};
+const About = () => (
+    <section id="about" aria-labelledby="about-heading" className="scroll-mt-28 border-y border-line bg-[radial-gradient(ellipse_at_10%_100%,#211739,#10101d_60%)] sm:scroll-mt-16">
+        <div className={`reveal ${wrap} grid gap-8 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16`}>
+            <div>
+                <div className={`${mono} mb-3 text-accent`}>02 / About me</div>
+                <h2 id="about-heading" className="text-4xl leading-[1.04] font-bold tracking-[-.07em] sm:text-6xl">I like making useful things<span className="text-accent">.</span></h2>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
+                    I’ve completed my Computer Science coursework at Mount Kenya University and trained in full-stack development with Power Learn Project Africa. I work mainly with TypeScript and the MERN stack, adding Python services for analytics and machine learning. My projects span environmental research, energy monitoring, and business workflows.
+                </p>
+            </div>
+            <div className="self-center rounded-xl border border-line bg-panel px-5 pt-3 pb-2">
+                {facts.map(([label, detail]) => (
+                    <div key={label} className="border-t border-line py-4 first:border-t-0">
+                        <p className={`${mono} text-accent`}>{label}</p>
+                        <p className="mt-1 text-base font-semibold">{detail}</p>
+                    </div>
+                ))}
+                <a href={SOCIALS.credly} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">View credentials <Icon size={14} /></a>
+            </div>
+        </div>
+    </section>
+);
 
 export default About;

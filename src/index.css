@@ -4,13 +4,13 @@
 @theme {
   --font-sans: 'Space Grotesk', sans-serif;
   --font-mono: 'DM Mono', monospace;
-  --color-paper: #0b0b15;
-  --color-ink: #f5f3ff;
-  --color-muted: #b5b0c9;
-  --color-line: #2c2940;
-  --color-accent: #bca7ff;
-  --color-panel: #131221;
-  --color-mint: #aaf1d4;
+  --color-paper: #0a0a08;
+  --color-ink: #fbf7ea;
+  --color-muted: #bdb6a3;
+  --color-line: #2e2919;
+  --color-accent: #ffc21a;
+  --color-panel: #14130e;
+  --color-mint: #ffe08a;
 }
 
 @layer base {

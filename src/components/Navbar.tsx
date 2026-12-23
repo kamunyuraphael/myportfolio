@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import avatar from '../assets/avatar.svg';
+import avatar from '../assets/avatar.webp';
 import Icon from './Icon';
 import { wrap } from './ui';
 
@@ -31,7 +31,7 @@ const Navbar = () => {
         <header className="sticky top-0 z-20 border-b border-line bg-[#0e0d19]/90 backdrop-blur">
             <div className={`${wrap} flex min-h-[70px] flex-wrap items-center justify-between gap-x-3`}>
                 <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 font-mono text-sm font-medium">
-                    <img src={avatar} alt="" width="34" height="34" className="size-[34px]" />
+                    <img src={avatar} alt="" width="34" height="34" className="size-[34px] rounded-full border border-[#66558d] object-cover" />
                     <span>raphael<span className="text-accent">.dev</span></span>
                 </a>
                 <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between sm:order-none sm:w-auto sm:gap-6 md:gap-8">

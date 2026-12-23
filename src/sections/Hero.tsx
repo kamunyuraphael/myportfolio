@@ -15,8 +15,8 @@ const Hero = () => {
                     </div>
                     <p className="mb-3 font-mono text-sm font-medium tracking-[.06em] text-accent"><span aria-hidden="true">&gt; </span>Hello, I’m Raphael Kamau</p>
                     <h1 id="intro" className="text-[clamp(2.7rem,8vw,5.9rem)] leading-[.97] font-bold tracking-[-.078em]">
-                        Software solutions for<br />
-                        <span className="bg-linear-to-r from-[#a69bff] via-[#c8a5ff] to-[#f4b7e9] bg-clip-text text-transparent">real world problems.</span>
+                        Software for<br />
+                        <span className="bg-linear-to-r from-[#a69bff] via-[#c8a5ff] to-[#f4b7e9] bg-clip-text text-transparent">the real world.</span>
                     </h1>
                     <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-[#dfd8f0] sm:text-lg">
                         Full-stack developer in Kenya. I turn complex data and everyday workflows into useful web applications.

@@ -10,7 +10,7 @@ export const projects: Project[] = [
         link: null,
         live: true,
         github: "https://github.com/kamunyuraphael/olkaria-dashboard",
-        image: null
+        image: "https://res.cloudinary.com/iprdnhzp/image/upload/v1798023409/olkaria_landing_a04ieq.png"
     },
     {
         category: 'Data & ML', label: 'ENERGY INTELLIGENCE', date: '2026', art: 'signal', featured: true,
@@ -43,7 +43,7 @@ export const projects: Project[] = [
         link: "https://worldsphere.vercel.app/",
         live: true,
         github: "https://github.com/kamunyuraphael/worldsphere",
-        image: null
+        image: "https://res.cloudinary.com/iprdnhzp/image/upload/v1798023411/worldsphere_hero_pz6j9b.png"
     },
     {
         category: 'Full stack', label: 'FLEET & BOOKINGS', date: '2026', art: 'fleet', featured: true,

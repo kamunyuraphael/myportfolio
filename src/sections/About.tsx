@@ -14,7 +14,7 @@ const About = () => (
             <div>
                 <div className={`${mono} mb-3 text-accent`}>02 / About me</div>
                 <img src={avatar} alt="Cartoon avatar of Raphael Kamau" width="160" height="160" className="mb-6 size-40" />
-                <h2 id="about-heading" className="text-4xl leading-[1.04] font-bold tracking-[-.07em] sm:text-6xl">I like making useful things<span className="text-accent">.</span></h2>
+                <h2 id="about-heading" className="text-4xl leading-[1.04] font-bold tracking-[-.07em] sm:text-6xl">I love creating solutions<span className="text-accent">.</span></h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
                     I’ve completed my Computer Science coursework at Mount Kenya University and trained in full-stack development with Power Learn Project Africa. I work mainly with TypeScript and the MERN stack, adding Python services for analytics and machine learning. My projects span environmental research, energy monitoring, and business workflows.
                 </p>
